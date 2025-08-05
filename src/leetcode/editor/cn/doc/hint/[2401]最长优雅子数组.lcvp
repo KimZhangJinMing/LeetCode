@@ -1,0 +1,35 @@
+<div>
+ <details>
+  <summary>Similar Questions</summary>
+  <div>
+   <li>Longest Substring Without Repeating Characters <b>Medium</b></li>
+   <li>Bitwise AND of Numbers Range <b>Medium</b></li>
+   <li>Bitwise ORs of Subarrays <b>Medium</b></li>
+   <li>Fruit Into Baskets <b>Medium</b></li>
+   <li>Max Consecutive Ones III <b>Medium</b></li>
+   <li>Get Equal Substrings Within Budget <b>Medium</b></li>
+   <li>Frequency of the Most Frequent Element <b>Medium</b></li>
+   <li>Longest Substring Of All Vowels in Order <b>Medium</b></li>
+   <li>Maximize the Confusion of an Exam <b>Medium</b></li>
+   <li>Maximum Sum of Distinct Subarrays With Length K <b>Medium</b></li>
+  </div>
+ </details>
+</div>
+<div>
+ <details>
+  <summary>Hint 1</summary>
+  <div>
+   What is the maximum possible length of a nice subarray?
+  </div>
+ </details>
+</div>
+<div>
+ <details>
+  <summary>Hint 2</summary>
+  <div>
+   If two numbers have bitwise AND equal to zero, they do not have any common set bit. A number 
+   <code>x &lt;= 10<sup>9</sup></code> only has 30 bits, hence the length of the longest nice subarray cannot exceed 30.
+  </div>
+ </details>
+</div>
+
