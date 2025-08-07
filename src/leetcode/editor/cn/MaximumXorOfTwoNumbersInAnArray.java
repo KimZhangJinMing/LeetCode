@@ -40,65 +40,95 @@
 
 package leetcode.editor.cn;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class MaximumXorOfTwoNumbersInAnArray {
 
     public static void main(String[] args) {
         Solution solution = new MaximumXorOfTwoNumbersInAnArray().new Solution();
-        System.out.println(solution.findMaximumXOR(new int[]{3, 10, 5, 25}));
+        System.out.println(solution.findMaximumXOR(new int[]{3, 10, 5, 25, 2, 8}));
+        System.out.println(solution.findMaximumXOR(new int[]{14, 70, 53, 83, 49, 91, 36, 80, 92, 51, 66, 70}));
     }
 
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
-
-
         public int findMaximumXOR(int[] nums) {
-            TrieNode root = new TrieNode();
-            // insert(root, 5);
-            // insert(root,25);
-            // insert(root,5);
-            // return query(root, 25);
-            int max = 0;
-            for (int num : nums) {
-                insert(root, num);
-                max = Math.max(max, query(root, num));
-            }
-            return max;
-        }
-
-        class TrieNode {
-            TrieNode[] children = new TrieNode[2];
-        }
-
-
-        public void insert(TrieNode root, int num) {
-            TrieNode node = root;
-            for (int i = 0; i < 32; i++) {
-                int bit = (num >> i) & 1;
-                if (node.children[bit] == null) {
-                    node.children[bit] = new TrieNode();
+            int x = 0;// 用于存储最终的最大异或结果，初始为 0
+            // 从最高位到最低位依次确定每一位
+            for (int i = 31; i >= 0; i--) {
+                // 将数组元素的高位加入集合中
+                // 遍历数组，将每个数右移 k 位后的值（即保留从高位到第 k 位的部分）存入集合
+                Set<Integer> high = new HashSet<>();
+                for (int num : nums) {
+                    high.add(num >> i);
                 }
-                node = node.children[bit];
-            }
-        }
 
+                // 尝试将当前位（第 k 位）设为 1，构造新的候选值 xNext
+                int xNext = (x << 1) | 1;
+                boolean found = false;
 
-        public int query(TrieNode root, int num) {
-            TrieNode node = root;
-            int ans = 0;
-            for (int i = 0; i < 32; i++) {
-                int bit = (num >> i) & 1;
-                if (node.children[1 - bit] != null) {
-                    bit = 1 - bit;
-                    ans |= (1 << i);
+                // 再次遍历数组，验证是否存在两个数，异或后能得到 xNext（当前位及更高位匹配）
+                for (int num : nums) {
+                    // 若集合中存在 num >> k 与 xNext 异或后的值，说明存在符合条件的数对
+                    if (high.contains(xNext ^ (num >> i))) {
+                        found = true;
+                        break;
+                    }
                 }
-                node = node.children[bit];
-                if (node == null) {
-                    break;
+
+                if (found) {
+                    // 如果找到符合条件的数对，说明当前位可以设为 1，更新 x 为 xNext
+                    x = xNext;
+                } else {
+                    // 没找到则当前位设为 0，x 保持当前值左移一位（即 x = x * 2 ）
+                    x = xNext - 1;
                 }
             }
-            return ans;
+            return x;// 返回最终构造出的最大异或结果
         }
+
+        // public int findMaximumXOR(int[] nums) {
+        //     TrieNode root = new TrieNode();
+        //     int max = 0;
+        //     for (int num : nums) {
+        //         insert(root, num);
+        //         max = Math.max(max, query(root, num));
+        //     }
+        //     return max;
+        // }
+        //
+        // class TrieNode {
+        //     TrieNode[] children = new TrieNode[2];
+        // }
+        //
+        //
+        // public void insert(TrieNode root, int num) {
+        //     TrieNode node = root;
+        //     for (int i = 31; i >= 0; i--) {
+        //         int bit = (num >> i) & 1;
+        //         if (node.children[bit] == null) {
+        //             node.children[bit] = new TrieNode();
+        //         }
+        //         node = node.children[bit];
+        //     }
+        // }
+        //
+        //
+        // public int query(TrieNode root, int num) {
+        //     TrieNode node = root;
+        //     int ans = 0;
+        //     for (int i = 31; i >= 0; i--) {
+        //         int bit = (num >> i) & 1;
+        //         if (node.children[1 - bit] != null) {
+        //             bit = 1 - bit;
+        //             ans |= (1 << i);
+        //         }
+        //         node = node.children[bit];
+        //     }
+        //     return ans;
+        // }
     }
 //leetcode submit region end(Prohibit modification and deletion)
 
