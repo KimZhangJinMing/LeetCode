@@ -54,40 +54,61 @@ public class MaximumXorOfTwoNumbersInAnArray {
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
+
+
         public int findMaximumXOR(int[] nums) {
-            int x = 0;// 用于存储最终的最大异或结果，初始为 0
-            // 从最高位到最低位依次确定每一位
+            int mark = 0;
+            int ans = 0;
             for (int i = 31; i >= 0; i--) {
-                // 将数组元素的高位加入集合中
-                // 遍历数组，将每个数右移 k 位后的值（即保留从高位到第 k 位的部分）存入集合
                 Set<Integer> high = new HashSet<>();
+                mark |= (1 << i);
+                int newAns = ans | (1 << i);
                 for (int num : nums) {
-                    high.add(num >> i);
-                }
-
-                // 尝试将当前位（第 k 位）设为 1，构造新的候选值 xNext
-                int xNext = (x << 1) | 1;
-                boolean found = false;
-
-                // 再次遍历数组，验证是否存在两个数，异或后能得到 xNext（当前位及更高位匹配）
-                for (int num : nums) {
-                    // 若集合中存在 num >> k 与 xNext 异或后的值，说明存在符合条件的数对
-                    if (high.contains(xNext ^ (num >> i))) {
-                        found = true;
+                    int x = num & mark;
+                    if (high.contains(newAns ^ x)) {
+                        ans = newAns;
                         break;
                     }
-                }
-
-                if (found) {
-                    // 如果找到符合条件的数对，说明当前位可以设为 1，更新 x 为 xNext
-                    x = xNext;
-                } else {
-                    // 没找到则当前位设为 0，x 保持当前值左移一位（即 x = x * 2 ）
-                    x = xNext - 1;
+                    high.add(x);
                 }
             }
-            return x;// 返回最终构造出的最大异或结果
+            return ans;
         }
+
+        // public int findMaximumXOR(int[] nums) {
+        //     int x = 0;// 用于存储最终的最大异或结果，初始为 0
+        //     // 从最高位到最低位依次确定每一位
+        //     for (int i = 31; i >= 0; i--) {
+        //         // 将数组元素的高位加入集合中
+        //         // 遍历数组，将每个数右移 k 位后的值（即保留从高位到第 k 位的部分）存入集合
+        //         Set<Integer> high = new HashSet<>();
+        //         for (int num : nums) {
+        //             high.add(num >> i);
+        //         }
+        //
+        //         // 尝试将当前位（第 k 位）设为 1，构造新的候选值 xNext
+        //         int xNext = (x << 1) | 1;
+        //         boolean found = false;
+        //
+        //         // 再次遍历数组，验证是否存在两个数，异或后能得到 xNext（当前位及更高位匹配）
+        //         for (int num : nums) {
+        //             // 若集合中存在 num >> k 与 xNext 异或后的值，说明存在符合条件的数对
+        //             if (high.contains(xNext ^ (num >> i))) {
+        //                 found = true;
+        //                 break;
+        //             }
+        //         }
+        //
+        //         if (found) {
+        //             // 如果找到符合条件的数对，说明当前位可以设为 1，更新 x 为 xNext
+        //             x = xNext;
+        //         } else {
+        //             // 没找到则当前位设为 0，x 保持当前值左移一位（即 x = x * 2 ）
+        //             x = xNext - 1;
+        //         }
+        //     }
+        //     return x;// 返回最终构造出的最大异或结果
+        // }
 
         // public int findMaximumXOR(int[] nums) {
         //     TrieNode root = new TrieNode();
